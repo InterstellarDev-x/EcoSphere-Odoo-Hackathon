@@ -212,6 +212,7 @@ model Organization {
   productESGProfiles      ProductESGProfile[]
   rewards                 Reward[]
   trainingPrograms        TrainingProgram[]
+  users                   User[]
 }
 
 model Department {
@@ -277,6 +278,7 @@ model Employee {
   policyAcknowledgements   PolicyAcknowledgement[]
   rewardRedemptions        RewardRedemption[]
   trainingCompletions      TrainingCompletion[]
+  user                     User?
 
   @@unique([organizationId, employeeCode])
   @@unique([organizationId, email])
@@ -809,4 +811,29 @@ model CustomReport {
 
   @@index([organizationId, type])
   @@index([createdByEmployeeId])
+}
+
+enum UserRole {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+model User {
+  id             String       @id @default(cuid())
+  organizationId String
+  employeeId     String?      @unique
+  name           String
+  email          String       @unique
+  passwordHash   String
+  role           UserRole     @default(VIEWER)
+  status         RecordStatus @default(ACTIVE)
+  lastLoginAt    DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  employee     Employee?    @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId])
 }
