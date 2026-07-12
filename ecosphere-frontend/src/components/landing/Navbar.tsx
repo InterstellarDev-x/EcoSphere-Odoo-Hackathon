@@ -55,7 +55,7 @@ export default function Navbar() {
           </Link>
 
           <Link
-            to="/login"
+            to="/register"
             className="bg-[#4BE277] text-black font-semibold px-6 py-3 rounded-xl hover:scale-105 hover:shadow-lg hover:shadow-green-500/20 transition-all duration-300"
           >
             Get Started
